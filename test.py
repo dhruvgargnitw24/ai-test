@@ -10,7 +10,8 @@ def login():
     password = input("Enter password: ")
 
     # SQL Injection vulnerability
-    query = "SELECT * FROM users WHERE username = '" + username + "' AND password = '" + password + "'"
+    query = "SELECT * FROM users WHERE username = ? AND password = ?"
+    cursor.execute(query, (username, password))
     cursor.execute(query)
 
     result = cursor.fetchone()
